@@ -519,6 +519,9 @@ main > * {
 main > :nth-child(odd of :is(article, figure)) { grid-column: 1 / span 11; }
 main > :nth-child(even of :is(article, figure)) { grid-column: 2 / -1; }
 
+/* A section's lead block always starts flush left, however many blocks precede it */
+main > [data-is="divider"] + :is(article, figure) { grid-column: 1 / span 11; }
+
 main > :is([data-is="divider"], [data-is="banner"], [data-is="service"]) {
 	grid-column: 1 / -1;
 }
@@ -526,6 +529,7 @@ main > :is([data-is="divider"], [data-is="banner"], [data-is="service"]) {
 @media (min-width: 40rem) {
 	main > :nth-child(odd of :is(article, figure)) { grid-column: 1 / span 8; }
 	main > :nth-child(even of :is(article, figure)) { grid-column: 5 / -1; }
+	main > [data-is="divider"] + :is(article, figure) { grid-column: 1 / span 8; }
 }
 
 /* Desktop: pairs share a row, the second staggered down to keep running order */
@@ -860,11 +864,6 @@ main {
 [data-is="spec-stack"] {
 	display: grid;
 	gap: var(--space-m);
-}
-
-/* Lead statement spans like the groups below it; desktop keeps the shared 4 / span 8 lead */
-@media (width < 80rem) {
-	main > #services + :is(article, figure) { grid-column: 1 / -1; }
 }
 
 @media (min-width: 64rem) {
