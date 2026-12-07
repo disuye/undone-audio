@@ -109,16 +109,17 @@ const toggleDisclosure = (button) => {
   });
 };
 
-// Fallback for browsers without scroll-driven animations; CSS derives travel from --progress.
-const driveParallax = (el) => {
-  if (CSS.supports('animation-timeline: scroll()')) return;
+// Fallback for browsers without scroll-driven animations; CSS derives each layer's travel from --progress.
+const driveParallax = (layers) => {
+  if (!layers.length || CSS.supports('animation-timeline: scroll()')) return;
   const root = document.documentElement;
   let queued = false;
 
   const update = () => {
     queued = false;
     const max = root.scrollHeight - innerHeight;
-    el.style.setProperty('--progress', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    const progress = max > 0 ? (scrollY / max).toFixed(4) : 0;
+    layers.forEach((el) => el.style.setProperty('--progress', progress));
   };
 
   const queue = () => {
@@ -208,7 +209,7 @@ const teleportWords = (slots) => {
 revealOnScroll(document.querySelectorAll('main > *'));
 document.querySelectorAll('[data-is="clip"]').forEach(playOnClick);
 bufferNearViewport(document.querySelectorAll('[data-is="clip"] > video'));
-document.querySelectorAll('[data-is="vertical-logo"]').forEach(driveParallax);
+driveParallax(document.querySelectorAll('[data-is="sky"], [data-is="vertical-logo"]'));
 document.querySelectorAll('button[aria-controls][aria-expanded]').forEach(toggleDisclosure);
 document.querySelectorAll('[data-is="nav-menu"]').forEach(closeMenuOnNavigate);
 document.querySelectorAll('[data-is="hk-time"]').forEach(showHongKongTime);
