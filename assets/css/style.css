@@ -115,7 +115,7 @@
 	--sky-depth: 0.3;
 	--splash-logo: clamp(9rem, 32vw, 38rem);
 	--nav-logo: 6rem;
-	--menu-w: 28rem;
+	--menu-w: 30rem;
 	--footer-logo: clamp(10rem, 30vw, 24rem);
 
 	--icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11h14.2l-5.6-5.6L13 4l8 8-8 8-1.4-1.4 5.6-5.6H3z'/%3E%3C/svg%3E");
@@ -389,6 +389,8 @@ nav > [data-is="undone-text-logo"] {
 	gap: var(--space-s);
 	background: var(--ink);
 	color: var(--paper);
+	font: 900 var(--step-3) / var(--leading-tight) var(--font-display);
+	text-transform: uppercase;
 	opacity: 0;
 	transition: opacity var(--t) var(--ease), translate var(--t-slow) var(--ease-spring), display var(--t-slow) allow-discrete, overlay var(--t-slow) allow-discrete;
 	translate: 100% 0;
@@ -411,11 +413,54 @@ nav > [data-is="undone-text-logo"] {
 	background: rgb(var(--ink-rgb) / 0.4);
 }
 
-[data-is="nav-menu"] > a {
-	font: 900 var(--step-3) / var(--leading-tight) var(--font-display);
+/* Declared per link: em tracking resolves against each link's own size, sub-links included */
+[data-is="nav-menu"] a {
 	letter-spacing: var(--track-tight);
-	text-transform: uppercase;
 	text-decoration: none;
+}
+
+/* Collapsible region opened by the button before it (main.js toggleDisclosure).
+   block-size: auto animates thanks to interpolate-size in reset.css; elsewhere it snaps and only fades. */
+[data-is="fold"] {
+	block-size: 0;
+	overflow: clip;
+	opacity: 0;
+	visibility: hidden;
+	transition: block-size var(--t-slow) var(--ease-spring), opacity var(--t-slow) var(--ease), visibility var(--t-slow);
+}
+
+[aria-expanded="true"] + [data-is="fold"] {
+	block-size: auto;
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Menu item + toggle on one row, sub-links fold out beneath at 66% of the item size */
+[data-is="nav-group"] {
+	display: grid;
+	/* 1fr soaks up the wide sub-list, so the toggle stays beside its item */
+	grid-template-columns: auto 1fr;
+	justify-items: start;
+	column-gap: var(--space-xs);
+}
+
+[data-is="nav-group"] > button {
+	transition: color var(--t-fast) var(--ease), scale var(--t) var(--ease), rotate var(--t-slow) var(--ease-spring);
+}
+
+[data-is="nav-group"] > button[aria-expanded="true"] {
+	rotate: 45deg;
+}
+
+[data-is="nav-group"] > [data-is="fold"] {
+	grid-column: 1 / -1;
+	display: grid;
+	justify-items: start;
+	font-size: 66%;
+}
+
+[data-is="nav-group"] > [data-is="fold"] > a {
+	padding-block-start: var(--space-2xs);
 }
 
 /* Mirrors the Menu button's position in the nav bar so Close sits directly over it */

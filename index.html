@@ -75,7 +75,16 @@
 				</div>
 				<div popover id="menu" data-is="nav-menu">
 					<a href="#about">About</a>
-					<a href="#services">Services</a>
+					<div data-is="nav-group">
+						<a href="#services">Services</a>
+						<button type="button" aria-expanded="false" aria-controls="menu-services" aria-label="Services sections">+</button>
+						<div id="menu-services" data-is="fold">
+							<a href="#service1">Vintage Speakers</a>
+							<a href="#service2">Audiophile &amp; Listening</a>
+							<a href="#service3">Studio Gear &amp; Technical</a>
+							<a href="#service4">Audio Editing &amp; Mixing</a>
+						</div>
+					</div>
 					<a href="#contact">Contact</a>
 					<button type="button" popovertarget="menu" popovertargetaction="hide" data-is="menu-button">Close</button>
 				</div>
@@ -83,7 +92,7 @@
 
 			<div data-is="splash">
 				<h1>Undone Limited<i data-is="undone-text-logo" role="img" aria-label="Undone"></i></h1>
-				<h2>Vintage Audio, Sound &amp; Technical Services</h2>
+				<h3>Vintage Audio, Sound &amp; Technical Services</h3>
 				<p>Serving the Algarve & Southern Portugal</p>
 				<a href="#about" data-is="scroll-cue" aria-label="Scroll to Contact">↓</a>
 			</div>
@@ -100,11 +109,11 @@
 				<p data-is="meta">DOC-001 · About · 2026</p>
 				<h3>The Audio Guy</h3>
 				<p data-is="standfirst">Vintage speaker &amp; equipment restoration, bespoke audiophile 
-					& recording studio technical services.</p>
+					&amp; recording studio technical services.</p>
 					<img src="/assets/img/the-audio-guy.jpg"></img>
 				<p>Partially-retired <em>– musicians never retire! –</em> professional recording &amp; sound engineer based between dual-hometowns of Central Algarve and Hong Kong.</p>
-				<p>Expertise in all things related to digital audio and vintage analog sound; and an enjoyer of the beauty when these domains overlap.</p>
-				<p>Music and audio industry connections throughout Europe, North America, Japan, Hong Kong and South East Asia.</p>
+				<p>Expertise in all things related to audio recording and playback; from digital audio to vintage analog; an enjoyer of the beauty when these domains collide.</p>
+				<p>Music industry connections throughout Europe, North America, Japan, Hong Kong and South East Asia.</p>
 				<p data-is="standfirst">Need gear restored? Rare parts? Knowledge? A second opinion?</p>
 				<a href="#contact" data-is="cta">Get in touch</a>
 			</article>
@@ -131,7 +140,7 @@
 				</div>
 			</article> -->
 
-			<section data-is="service">
+			<section data-is="service" id="service1">
 				<!-- <div data-is="banner" role="note">
 					<p>Vintage Speaker &amp; Equipment Restoration</p>
 					<a href="#contact" data-is="cta">Get in touch</a>
@@ -180,23 +189,25 @@
 					<a href="#contact" data-is="cta">Get in touch</a>
 				</div>
 
-			<section data-is="service">
+			<section data-is="service" id="service2">
 				<article data-is="card">
-					<p data-is="meta">SVC-02 · Consulting · Recording · Library</p>
-					<h3>Audiophile Services</h3>
+					<p data-is="meta">SVC-02 · Consulting · Acoustics · Library</p>
+					<h3>Audiophile &amp; Listening</h3>
 					<p data-is="standfirst">Maximize your listening experience. Minimize the hassle.</p>
-					<p>lk dlkdj flkdf lskdjfb sldkjb sdlkfjb sdlkfb slkdfbaslkdfb salkdfb slkdfb skldbf lskdbf klsdbf klsbjd flkbsa dlfkbs dklfb slkdfb slkdbf lksadfb </p>
+					<p>From discrete home hifi systems to extended villa installations, or public music listening venues, contact us if you feel something could be improved.</p>
 				</article>
 
 				<div data-is="spec-stack">
 					<article data-is="spec">
 						<h4>Audiophile Consulting</h4>
 						<div role="list">
-							<div role="listitem"><p>Analog component &amp; turntable restoration and calibration</p><p data-is="meta">→</p></div>
-							<div role="listitem"><p>Custom analog audio &amp; power cables</p></div>
+							<div role="listitem"><p>Analog component &amp; turntable restoration</p><p data-is="meta">→</p></div>
 							<div role="listitem"><p>Listening room acoustic measurement, analysis &amp; treatment</p></div>
 							<div role="listitem"><p>Custom macOS / Linux digital audio software (transcode, analysis, metadata)</p></div>
-							<div role="listitem"><p>Precisely tuned marketing bullsh_t filter</p></div>
+							<div role="listitem"><p>Custom analog audio &amp; power cables</p></div>
+							<div role="listitem"><p>Digital library file &amp; metadata wrangling</p></div>
+							<div role="listitem"><p>Audio system &amp; network troubleshooting</p></div>
+							<div role="listitem"><p>Finely tuned marketing bullsh_t filter</p></div>
 						</div>
 						<p data-is="meta"></p>
 					</article>
@@ -204,25 +215,15 @@
 					<article data-is="spec">
 						<h4>Recording, Restoration &amp; Remastering</h4>
 						<div role="list">
-							<div role="listitem"><p>Digitize and restore rare vinyl and CD</p></div>
-							<div role="listitem"><p>PCM 192kHz / 32bit capture</p></div>
-							<div role="listitem"><p>DSD 64-128-256 capture</p></div>
+							<div role="listitem"><p>Digitize and restore rare vinyl / CD <a href="#service0">*</a></p></div>
+							<div role="listitem"><p>PCM 192kHz / 32bit capture | DSD 64-128-256 capture</p></div>
 							<div role="listitem"><p>Discrete click / scratch / noise removal</p></div>
 							<div role="listitem"><p>High resolution artwork photography / scanning / metadata</p></div>
-							<div role="listitem"><p>2-4 track cassette &amp; 2-4-8 track tape reels possible, depending on physical condition</p></div>
+							<div role="listitem"><p>2~4 track cassette &amp; 2~8 track reel digitization, depending on physical condition</p></div>
 						</div>
 						<p data-is="meta"></p>
 					</article>
 
-					<article data-is="spec">
-						<h4>Audiophile Music Library</h4>
-						<div role="list">
-							<div role="listitem"><p>Analog library audit &amp; catalog</p></div>
-							<div role="listitem"><p>Digital library file audit, lossless transcoding &amp; metadata wrangling</p></div>
-							<div role="listitem"><p>Digital audio network troubleshooting</p></div>
-						</div>
-						<p data-is="meta"></p>
-					</article>
 				</div>
 			</section>
 
@@ -231,12 +232,12 @@
 					<a href="#contact" data-is="cta">Get in touch</a>
 				</div>
 
-			<section data-is="service">
+			<section data-is="service" id="service3">
 				<article data-is="card">
-					<p data-is="meta">SVC-03 · Consulting · Training · Studio design</p>
-					<h3>Recording &amp; Home Studio</h3>
+					<p data-is="meta">SVC-03 · Consulting · Training · Servicing</p>
+					<h3>Studio Gear &amp; Technical</h3>
 					<p data-is="standfirst">Create more. Stress less.</p>
-					<p>lk dlkdj flkdf lskdjfb sldkjb sdlkfjb sdlkfb slkdfbaslkdfb salkdfb slkdfb skldbf lskdbf klsdbf klsbjd flkbsa dlfkbs dklfb slkdfb slkdbf lksadfb </p>
+					<p>Old gear getting you down? New software an opaque mystery? Crackling pots, wobbling pitch, effects not effecting? Can't figure out gain staging? Struggling with awful room acoustics? We got this.</p>
 				</article>
 
 				<div data-is="spec-stack">
@@ -276,7 +277,7 @@
 					<a href="#contact" data-is="cta">Get in touch</a>
 				</div>
 
-			<section data-is="service">
+			<section data-is="service"  id="service0">
 				<article data-is="photo">
 					<img src="/assets/img/speck-ssm.jpg"></img>
 					<p>Speck SSM · as used by Basic Channel · 1990</p>
@@ -287,10 +288,10 @@
 					<h3>Honest advice</h3>
 					<p data-is="standfirst">We&rsquo;d rather save you money: a few jobs are faster, cheaper or free elsewhere.</p>
 					<div role="list">
-						<div role="listitem"><p>Consumer-grade hifi &amp; digital electronics repair – a local repair shop is better value.</p></div>
-						<div role="listitem"><p>Mixing &amp; mastering for hobby producers – excellent free tools exist, and we&rsquo;re happy to point you to them.</p></div>
-						<div role="listitem"><p>Beginner DAW lessons – YouTube has you covered. Past the basics, or stuck on a technical issue? We&rsquo;re here.</p></div>
 						<div role="listitem"><p>Digitizing vinyl &amp; CD collections – if it&rsquo;s sold digitally, buying it is quicker and cheaper. Rare pressings? We&rsquo;ll capture &amp; restore them to archive quality.</p></div>
+						<div role="listitem"><p>Consumer-grade hifi &amp; digital electronics repair – a local repair shop is better value. We can suggest some.</p></div>
+						<div role="listitem"><p>Mixing &amp; mastering for hobby music producers – excellent free tools exist, and we&rsquo;re happy to point you to them.</p></div>
+						<div role="listitem"><p>Beginner DAW lessons – YouTube has you covered. Past the basics, or stuck on a technical issue? We&rsquo;re here.</p></div>
 					</div>
 				</article>
 			</section>
