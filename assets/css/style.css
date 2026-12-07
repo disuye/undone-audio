@@ -519,7 +519,7 @@ main > * {
 main > :nth-child(odd of :is(article, figure)) { grid-column: 1 / span 11; }
 main > :nth-child(even of :is(article, figure)) { grid-column: 2 / -1; }
 
-main > :is([data-is="divider"], [data-is="banner"]) {
+main > :is([data-is="divider"], [data-is="banner"], [data-is="service"]) {
 	grid-column: 1 / -1;
 }
 
@@ -560,7 +560,8 @@ main > :is([data-is="divider"], [data-is="banner"]) {
 	line-height: 0.8;
 }
 
-main > :is(article, figure) {
+/* :where() keeps nested service panels at the same low specificity as before */
+:where(main, [data-is="service"], [data-is="spec-stack"]) > :is(article, figure) {
 	display: grid;
 	align-content: start;
 	gap: var(--space-s);
@@ -570,7 +571,7 @@ main > :is(article, figure) {
 }
 
 /* Frosted panels over the background; --panel-blur: 0 to disable */
-main > :is(article, figure):not([data-is="photo"]) {
+:where(main, [data-is="service"], [data-is="spec-stack"]) > :is(article, figure):not([data-is="photo"]) {
 	backdrop-filter: blur(var(--panel-blur));
 }
 
@@ -702,7 +703,7 @@ article figure :is(img, video, iframe) {
 	letter-spacing: var(--track-caps);
 }
 
-main > [data-is="spec"] {
+[data-is="spec"] {
 	background: var(--paper);
 	color: var(--ink);
 	border-color: var(--ink);
@@ -713,7 +714,7 @@ main > [data-is="spec"] {
 }
 
 /* Punch card: cut corner + printed character strip along the bottom edge */
-main > [data-is="spec"] {
+[data-is="spec"] {
 	clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%, 0 1.25rem);
 }
 
@@ -774,6 +775,7 @@ main {
 [data-is="spec"] [role="listitem"]:not(:has(> [data-is="meta"]))::after {
 	font: var(--step--2) / 1 var(--font-mono);
 	letter-spacing: var(--track-caps);
+	white-space: nowrap;
 	opacity: 1;
 }
 
@@ -803,9 +805,9 @@ main {
 		repeating-linear-gradient(-45deg, var(--ink) 0 var(--hazard), var(--neon) 0 calc(var(--hazard) * 2)) top / 100% var(--hazard) no-repeat,
 		var(--neon);
 	color: var(--ink);
-	font: 700 var(--step-2) / 2.0 var(--font-display);
+	font: 700 var(--step-2) / 1.2 var(--font-display);
 	text-transform: uppercase;
-	/* letter-spacing: var(--track-tight); */
+	letter-spacing: var(--track-tight);
 }
 
 /* TEMP: launch banner inside splash — remove with the banner */
@@ -824,6 +826,45 @@ main {
 	background: var(--ink);
 	color: var(--neon);
 	justify-self: start;
+}
+
+/* ---------- Services ---------- */
+
+/* One group = banner + intro card + spec cards, always in the same arrangement.
+   Subgrid puts every group on main's 12 column lines; dense flow lets the card
+   take the left column even when it follows the photo in source order. */
+[data-is="service"] {
+	display: grid;
+	grid-template-columns: subgrid;
+	grid-auto-flow: dense;
+	align-items: start;
+	row-gap: var(--space-m);
+}
+
+[data-is="service"] > * {
+	grid-column: 1 / -1;
+}
+
+[data-is="spec-stack"] {
+	display: grid;
+	gap: var(--space-m);
+}
+
+/* Lead statement spans like the groups below it; desktop keeps the shared 4 / span 8 lead */
+@media (width < 80rem) {
+	main > #services + :is(article, figure) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 64rem) {
+	[data-is="service"] > * { grid-column: 6 / -1; }
+	[data-is="service"] > [data-is="banner"] { grid-column: 1 / -1; }
+
+	/* Card stays in view while its own specs scroll past */
+	[data-is="service"] > [data-is="card"] {
+		grid-column: 1 / span 5;
+		position: sticky;
+		inset-block-start: calc(var(--nav-h) + var(--pad-top) + var(--space-m));
+	}
 }
 
 /* ---------- Dialog (statement + contact + P.S.) ---------- */
