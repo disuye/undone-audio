@@ -762,10 +762,6 @@ article figure :is(img, video, iframe) {
 	background-color: var(--neon);
 }
 
-[data-is="card"] [role="listitem"] {
-		border-block-start: var(--hairline) solid var(--rule-ink);
-}
-
 main {
 	counter-reset: numspec;
 }
@@ -783,14 +779,30 @@ main {
 	content: "--" counter(numspec, decimal-leading-zero);
 }
 
-[data-is="card"] [role="list"] {
-	padding-inline-start: var(--space-m);
+/* Fine print: same panel as a card, but type steps down so caveats never compete with the offer */
+[data-is="note"] {
+	gap: var(--space-xs);
+	border-block-start-width: var(--hairline);
 }
 
-[data-is="card"] [role="listitem"] {
-	display: list-item;
-	list-style: disc outside;
-	padding-bottom: var(--space-m);
+[data-is="note"] h3 {
+	font-size: var(--step-1);
+	font-weight: 700;
+}
+
+[data-is="note"] [data-is="standfirst"] {
+	font-size: var(--step-0);
+}
+
+[data-is="note"] [role="list"] {
+	display: grid;
+	font-size: var(--step--1);
+	border-block-start: var(--hairline) solid var(--rule);
+}
+
+[data-is="note"] [role="listitem"] {
+	padding-block: var(--space-2xs);
+	border-block-end: var(--hairline) solid var(--rule);
 }
 
 [data-is="banner"] {
@@ -831,7 +843,7 @@ main {
 /* ---------- Services ---------- */
 
 /* One group = banner + intro card + spec cards, always in the same arrangement.
-   Subgrid puts every group on main's 12 column lines; dense flow lets the card
+   Subgrid puts every group on main's 12 column lines; dense flow lets the card or note
    take the left column even when it follows the photo in source order. */
 [data-is="service"] {
 	display: grid;
@@ -860,8 +872,9 @@ main {
 	[data-is="service"] > [data-is="banner"] { grid-column: 1 / -1; }
 
 	/* Card stays in view while its own specs scroll past */
+	[data-is="service"] > :is([data-is="card"], [data-is="note"]) { grid-column: 1 / span 5; }
+
 	[data-is="service"] > [data-is="card"] {
-		grid-column: 1 / span 5;
 		position: sticky;
 		inset-block-start: calc(var(--nav-h) + var(--pad-top) + var(--space-m));
 	}
