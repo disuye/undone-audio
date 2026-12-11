@@ -209,7 +209,7 @@ i {
 }
 
 /* Mono label: codes, captions, timestamps */
-[data-is="hk-time"],
+[data-is="local-time"],
 [data-is="splash"] > p,
 [data-is="divider"]::before,
 [data-is="photo"] > p,
@@ -357,12 +357,12 @@ nav > [data-is="undone-text-logo"] {
 	inline-size: var(--nav-logo);
 }
 
-[data-is="hk-time"] {
+[data-is="local-time"] {
 	opacity: 0.7;
 }
 
 @media (max-width: 40rem) {
-	[data-is="hk-time"] { display: none; }
+	[data-is="local-time"] { display: none; }
 }
 
 [data-is="nav-actions"] {
@@ -608,11 +608,82 @@ main > [data-is="card"] {
 [data-is="photo"] img {
 	inline-size: 100%;
 	block-size: auto;
-	filter: grayscale(1.0);
+	filter: grayscale(1);
+	transition: filter var(--t-slow) var(--ease);
 }
+
+/* [data-is="photo"] img:hover,
+[data-is="compare"]:hover > img {
+	filter: grayscale(0);
+} */
 
 [data-is="photo"] > p {
 	line-height: var(--leading);
+}
+
+[data-is="photo"] {
+	background-color: rgb(var(--ink-rgb) / 0.4);
+	padding: var(--space-m);
+}
+
+/* Before/after: --pos (set by main.js) clips the stacked "before" image and places the line + handle.
+   The range input is invisible; it only serves keyboard and screen-reader users. */
+[data-is="compare"] {
+	--pos: 50%;
+	position: relative;
+	cursor: ew-resize;
+	touch-action: pan-y pinch-zoom;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+[data-is="compare"] > img {
+	pointer-events: none;
+}
+
+[data-is="compare"] > img + img {
+	position: absolute;
+	inset: 0;
+	block-size: 100%;
+	object-fit: cover;
+	clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+[data-is="compare"]::before,
+[data-is="compare"]::after {
+	position: absolute;
+	z-index: 1;
+	inset-inline-start: var(--pos);
+	translate: -50%;
+}
+
+[data-is="compare"]::before {
+	content: "";
+	inset-block: 0;
+	inline-size: 2px;
+	background: var(--neon);
+}
+
+[data-is="compare"]::after {
+	content: "← →" / "";
+	inset-block-start: 50%;
+	translate: -50% -50%;
+	color: var(--neon);
+	font: var(--step-1) / 1 var(--font-mono);
+	word-spacing: 0.5em;
+	white-space: nowrap;
+	text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 0 0.4em var(--ink-55);
+}
+
+[data-is="compare"]:has(> input:focus-visible)::after {
+	outline: 2px solid var(--paper);
+	outline-offset: 2px;
+}
+
+[data-is="compare"] > input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
 }
 
 [data-is="quote"] {
@@ -665,9 +736,9 @@ main > [data-is="card"] {
 	transition: background-color var(--t-fast) var(--ease);
 }
 
-[data-is="spec"] [role="listitem"]:hover {
+/* [data-is="spec"] [role="listitem"]:hover {
 	background-color: var(--neon);
-}
+} */
 
 /* A row's own code (CMS: row.code) replaces the ornamental counter. */
 [data-is="spec"] [role="listitem"] > [data-is="meta"],
@@ -676,9 +747,9 @@ main > [data-is="card"] {
 	opacity: 1;
 }
 
-[data-is="spec"] [role="listitem"]:not(:has(> [data-is="meta"]))::after {
-	content: "--" counter(numspec, decimal-leading-zero);
-}
+/* [data-is="spec"] [role="listitem"]:not(:has(> [data-is="meta"]))::after {
+	content: "···" counter(numspec, decimal-leading-zero);
+} */
 
 /* Fine print: same panel as a card, but type steps down so caveats never compete with the offer */
 [data-is="note"] {

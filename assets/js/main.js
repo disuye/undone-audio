@@ -83,15 +83,15 @@ const fitHeadline = (headline) => {
   document.fonts.ready.then(apply);
 };
 
-const showHongKongTime = (el) => {
+const showPortugalTime = (el) => {
   const format = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Hong_Kong',
+    timeZone: 'Europe/Lisbon', timeZoneName: 'short',
     weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   });
   const tick = () => {
     const p = Object.fromEntries(format.formatToParts(new Date()).map(({ type, value }) => [type, value]));
-    el.textContent = `HKT ${p.weekday}, ${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute}:${p.second}`;
+    el.textContent = `${p.timeZoneName} ${p.weekday}, ${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute}:${p.second}`;
   };
   tick();
   setInterval(tick, 1000);
@@ -206,13 +206,37 @@ const teleportWords = (slots) => {
   setTimeout(cycle, HOLD);
 };
 
+// Pointer drag drives --pos; the hidden range input mirrors it for keyboard and screen readers.
+// Touch only moves on horizontal drags (touch-action: pan-y), so scrolling past the photo leaves it alone.
+const compareImages = (el) => {
+  const input = el.querySelector('input');
+
+  const set = (pct) => {
+    input.value = pct;
+    el.style.setProperty('--pos', `${pct}%`);
+  };
+
+  const drag = (e) => {
+    const { left, width } = el.getBoundingClientRect();
+    set(Math.min(100, Math.max(0, ((e.clientX - left) / width) * 100)));
+  };
+
+  el.addEventListener('pointerdown', (e) => {
+    el.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') drag(e);
+  });
+  el.addEventListener('pointermove', (e) => el.hasPointerCapture(e.pointerId) && drag(e));
+  input.addEventListener('input', () => set(input.value));
+};
+
 revealOnScroll(document.querySelectorAll('main > *'));
+document.querySelectorAll('[data-is="compare"]').forEach(compareImages);
 document.querySelectorAll('[data-is="clip"]').forEach(playOnClick);
 bufferNearViewport(document.querySelectorAll('[data-is="clip"] > video'));
 driveParallax(document.querySelectorAll('[data-is="sky"], [data-is="vertical-logo"]'));
 document.querySelectorAll('button[aria-controls][aria-expanded]').forEach(toggleDisclosure);
 document.querySelectorAll('[data-is="nav-menu"]').forEach(closeMenuOnNavigate);
-document.querySelectorAll('[data-is="hk-time"]').forEach(showHongKongTime);
+document.querySelectorAll('[data-is="local-time"]').forEach(showPortugalTime);
 document.querySelectorAll('a[data-u][data-d]').forEach(copyEmail);
 document.querySelectorAll('[data-is="split-headline"]').forEach(fitHeadline);
 new Set([...document.querySelectorAll('[data-is="teleport"]')].map((el) => el.parentElement))
