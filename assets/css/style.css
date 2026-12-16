@@ -53,6 +53,7 @@
 	--step-4: clamp(3.5rem, 1rem + 11vw, 12rem);
 
 	--leading-tight: 0.9;
+	--leading-snug: 1.2;
 	--leading: 1.5;
 	--track-caps: 0.15em;
 	--track-tight: -0.05em;
@@ -113,7 +114,7 @@
 	--logo-travel: calc(var(--vh-lock, 100lvh) - var(--logo-length));
 	/* Sky's share of the logo's travel: lower = slower = farther away */
 	--sky-depth: 0.3;
-	--splash-logo: clamp(9rem, 32vw, 38rem);
+	--splash-logo: clamp(16rem, 32vw, 38rem);
 	--nav-logo: 6rem;
 	--menu-w: 30rem;
 	--footer-logo: clamp(10rem, 30vw, 24rem);
@@ -485,6 +486,14 @@ nav > [data-is="undone-text-logo"] {
 /* Inherits h1's font-size: 0, so no text strut adds height around the logo */
 [data-is="splash"] [data-is="undone-text-logo"] {
 	inline-size: var(--splash-logo);
+}
+
+[data-is="splash"] > h3 {
+	line-height: var(--leading-snug);
+}
+
+@media (max-width: 40rem) {
+	[data-is="splash"] > h3 > span { display: block; }
 }
 
 /* Tagline fades in alongside the logo's second gesture (2nd N → E) */
