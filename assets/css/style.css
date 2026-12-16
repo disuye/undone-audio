@@ -114,7 +114,7 @@
 	--logo-travel: calc(var(--vh-lock, 100lvh) - var(--logo-length));
 	/* Sky's share of the logo's travel: lower = slower = farther away */
 	--sky-depth: 0.3;
-	--splash-logo: clamp(16rem, 32vw, 38rem);
+	--splash-logo: min(32vw, 38rem);
 	--nav-logo: 6rem;
 	--menu-w: 30rem;
 	--footer-logo: clamp(10rem, 30vw, 24rem);
@@ -473,31 +473,63 @@ nav > [data-is="undone-text-logo"] {
 	outline: var(--hairline) solid var(--rule);
 }
 
+/* The logo and tagline span all three columns. The outer two open just enough to fit the tagline on
+   one line and close on small screens; easing them is what makes the logo resize smoothly. */
 [data-is="splash"] {
 	display: grid;
+	grid-template-columns: 0.5fr auto 0.5fr;
 	place-content: center;
 	justify-items: center;
-	gap: var(--space-s);
+	row-gap: var(--space-s);
 	position: relative;
+	inline-size: fit-content;
+	margin-inline: auto;
+	transition: grid-template-columns var(--t-slow) var(--ease);
 	block-size: var(--vh-lock, 100svh);
 	text-align: center;
+}
+
+[data-is="splash"] > :is(h1, h2) {
+	grid-column: 1 / -1;
+}
+
+/* Fills the columns, so the logo's 100% minimum means "as wide as the widest line of text" */
+[data-is="splash"] > h1 {
+	justify-self: stretch;
 }
 
 /* Inherits h1's font-size: 0, so no text strut adds height around the logo */
 [data-is="splash"] [data-is="undone-text-logo"] {
 	inline-size: var(--splash-logo);
+	min-inline-size: 100%;
 }
 
-[data-is="splash"] > h3 {
+[data-is="splash"] > h2 {
 	line-height: var(--leading-snug);
+	white-space: nowrap;
+}
+
+/* Each line holds its full length and only wraps if it would outgrow the screen,
+   so the tagline breaks at the ampersand and nowhere else */
+[data-is="splash"] > h2 > span,
+[data-is="splash"] > p {
+	inline-size: max-content;
+	max-inline-size: calc(100vw - 2 * var(--gutter));
+	white-space: normal;
+}
+
+[data-is="splash"] > h2 > span {
+	display: inline-block;
 }
 
 @media (max-width: 40rem) {
-	[data-is="splash"] > h3 > span { display: block; }
+	[data-is="splash"] { grid-template-columns: 0fr auto 0fr; }
+	[data-is="splash"] > h2 { min-inline-size: min-content; white-space: normal; }
 }
 
 /* Tagline fades in alongside the logo's second gesture (2nd N → E) */
 [data-is="splash"] > p {
+	grid-column: 2;
 	font-weight: 500;
 	animation: fade-in calc(var(--t-logo-draw) - var(--t-logo-n2)) var(--ease) var(--t-logo-n2) backwards;
 }
